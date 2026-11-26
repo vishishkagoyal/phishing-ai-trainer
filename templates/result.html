@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Complete</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+            --success: #10b981;
+            --border-color: #334155;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 3rem 1rem;
+            margin: 0;
+        }
+        .result-card {
+            background: var(--panel-bg);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .banner {
+            padding: 30px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .banner.correct { background-color: rgba(16, 185, 129, 0.1); }
+        .banner.incorrect { background-color: rgba(239, 68, 68, 0.1); }
+        
+        .banner h1 { margin: 0; font-size: 1.8rem; }
+        .banner.correct h1 { color: var(--success); }
+        .banner.incorrect h1 { color: var(--danger); }
+        
+        .content { padding: 30px; }
+        
+        .ai-analysis {
+            background: #0b1120;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+        .ai-analysis p { margin: 5px 0; color: var(--text-muted); font-size: 0.95rem;}
+        
+        h3 { margin-top: 0; font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;}
+        
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+        li {
+            padding: 12px 15px;
+            background: rgba(239, 68, 68, 0.05);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        li::before {
+            content: "🚩";
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .btn {
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+        .btn-primary:hover { background: #cbd5e1; }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover { background: #334155; }
+    </style>
+</head>
+<body>
+    <div class="result-card">
+        <div class="banner {% if explanation.is_correct %}correct{% else %}incorrect{% endif %}">
+            {% if explanation.is_correct %}
+                <h1>🎯 Great Catch!</h1>
+                <p style="color: var(--success); margin-bottom: 0;">You correctly identified this email.</p>
+            {% else %}
+                <h1>⚠️ You Missed It</h1>
+                <p style="color: var(--danger); margin-bottom: 0;">This was actually a <strong>{{ explanation.actual_label }}</strong> email.</p>
+            {% endif %}
+        </div>
+        
+        <div class="content">
+            <div class="ai-analysis">
+                <p><strong>AI Confidence:</strong> {{ explanation.ai_confidence }}</p>
+                <p><strong>Your Choice:</strong> {{ explanation.user_choice|capitalize }}</p>
+            </div>
+
+            {% if explanation.red_flags %}
+                <h3>Analysis: What you should look for</h3>
+                <ul>
+                    {% for flag in explanation.red_flags %}
+                    <li>{{ flag }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <h3>Analysis</h3>
+                <p style="color: var(--text-muted);">This email was legitimate. There were no suspicious links, urgent threats, or requests for sensitive information.</p>
+            {% endif %}
+            
+            <div class="actions">
+                <a href="/" class="btn btn-secondary">Return Home</a>
+                <a href="/profile" class="btn btn-primary">View Security Profile</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
