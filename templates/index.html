@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0f172a; /* Deep slate */
+            --bg-color: #0f172a;
             --panel-bg: #1e293b;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
@@ -89,11 +89,12 @@
 <body>
     <div class="container">
         <h1>PhishGuard <span class="glow-text">AI</span></h1>
-        <p>Train your eye to spot sophisticated phishing attacks. Review realistic emails, investigate the clues, and learn from AI-powered feedback.</p>
+        <p>Train your eye to spot sophisticated phishing attacks. You have 50 real scenarios generated from the dataset. Review the emails and make your decision.</p>
         
         <div class="button-group">
-            <a href="/scenario/1" class="btn">Start Investigation (Scenario 1)</a>
-            <a href="/scenario/2" class="btn">Go to Scenario 2</a>
+            <a href="/scenario/1" class="btn">Start Training (Scenario 1)</a>
+            <!-- Generate a random number between 1 and 50 -->
+            <a href="/scenario/{{ range(1, 51) | random }}" class="btn">Surprise Me (Random Scenario)</a>
             <a href="/profile" class="btn btn-outline">View My Security Profile</a>
         </div>
     </div>
